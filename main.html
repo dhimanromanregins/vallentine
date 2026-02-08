@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Will You Be My Valentine? ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffebee, #f8bbd0, #ffc1e3);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 30px;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -60px;
+            font-size: 40px;
+            opacity: 0.25;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 12px;
+            background: #ffe4e1;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff4081, #f50057);
+            transition: width 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #progress::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        #progress-text {
+            position: fixed;
+            top: 20px; right: 20px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #f50057;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 101;
+            transition: transform 0.3s ease;
+        }
+
+        #progress-text:hover {
+            transform: scale(1.1);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 720px;
+            margin: 80px auto 60px;
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(244,67,54,0.22);
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.4rem;
+            color: #c2185b;
+            margin: 0 0 20px;
+            animation: colorShift 4s infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { color: #c2185b; }
+            50% { color: #e91e63; }
+            100% { color: #f50057; }
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            color: #880e4f;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            max-width: 480px;
+            margin: 14px auto;
+            padding: 18px 24px 18px 60px;
+            background: white;
+            border: 3px solid #f8bbd0;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            animation: slideInOption 0.5s ease-out backwards;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .option-btn:nth-child(1) { animation-delay: 0.1s; }
+        .option-btn:nth-child(2) { animation-delay: 0.2s; }
+        .option-btn:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideInOption {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .option-btn::before {
+            content: '💖';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            transition: left 0.3s ease;
+            z-index: 1;
+        }
+
+        .option-btn:hover::before {
+            left: 15px;
+        }
+
+        .option-btn:hover {
+            background: #fce4ec;
+            border-color: #f50057;
+            transform: scale(1.03) translateX(10px);
+            box-shadow: 0 10px 20px rgba(245,0,87,0.18);
+            padding-left: 55px;
+        }
+
+        .option-btn:active {
+            animation: buttonPress 0.3s ease;
+        }
+
+        @keyframes buttonPress {
+            0%, 100% { transform: scale(1.03); }
+            50% { transform: scale(0.98); }
+        }
+
+        .big-btn {
+            font-size: 1.5rem;
+            padding: 22px 60px;
+            margin: 20px;
+            background: linear-gradient(45deg, #ff4081, #f50057);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245,0,87,0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .big-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .big-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .big-btn:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 15px 40px rgba(245,0,87,0.5);
+        }
+
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.07); }
+        }
+
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #e91e63;
+            margin: 40px 0;
+            animation: fadeInScale 1.5s;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.7); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden { display: none !important; }
+
+        .confetti {
+            position: fixed;
+            z-index: 200;
+            pointer-events: none;
+            font-size: 36px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0%   { transform: translateY(-100px) rotate(0deg) translateX(0); opacity: 1; }
+            100% { transform: translateY(120vh) rotate(720deg) translateX(var(--drift)); opacity: 0; }
+        }
+
+        /* Enhanced Final Screen */
+        .final-heart-float {
+            position: absolute;
+            font-size: 50px;
+            animation: floatAround 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(10deg); }
+            50% { transform: translate(-20px, -40px) rotate(-10deg); }
+            75% { transform: translate(20px, -20px) rotate(10deg); }
+        }
+
+        .yes-button-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .button-container {
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 60px 0;
+        }
+
+        #no-button {
+            position: relative;
+            font-size: 1.3rem;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #9e9e9e, #616161) !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3) !important;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        #no-button.dodging {
+            position: absolute !important;
+        }
+
+        /* Milestone celebration */
+        .milestone {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: milestonePopup 2s ease-out forwards;
+        }
+
+        @keyframes milestonePopup {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+
+        /* Breathing heart animation for final screen */
+        .breathing-heart {
+            display: inline-block;
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Emoji reaction */
+        #emoji-reaction {
+            font-size: 80px;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            animation: fadeInScale 1s;
+        }
+
+        #emoji-reaction.happy {
+            animation: bounce 0.5s ease;
+        }
+
+        #emoji-reaction.sad {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        /* Interactive particle trail */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: particleFade 1s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes particleFade {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-50px) scale(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="custom-cursor">💕</div>
+<div class="hearts-container"></div>
+
+<div id="progress-bar"><div id="progress"></div></div>
+<div id="progress-text">0/8</div>
+
+<div class="container">
+
+    <!-- Intro -->
+    <div id="intro-screen">
+        <h1>Hey my love ❤️</h1>
+        <p style="font-size:1.3rem; margin:30px 0;">Sahil made something special just for you…</p>
+        <p style="margin-bottom:40px;">Answer these little questions from the heart,<br>and then comes the most important one 💕</p>
+        
+        <button class="big-btn pulse" onclick="startQuiz()">
+            Start Our Valentine Journey →
+        </button>
+    </div>
+
+    <!-- Questions -->
+    <div id="question-screen" class="hidden">
+        <h2 id="question-text"></h2>
+        <div id="options-container"></div>
+    </div>
+
+    <!-- Proposal -->
+    <div id="final-screen" class="hidden">
+        <div class="final-heart-float" style="top: 20px; left: 10%;">💖</div>
+        <div class="final-heart-float" style="top: 30px; right: 15%; animation-delay: 1s;">💕</div>
+        <div class="final-heart-float" style="bottom: 40px; left: 15%; animation-delay: 2s;">💗</div>
+        <div class="final-heart-float" style="bottom: 50px; right: 10%; animation-delay: 1.5s;">💘</div>
+        
+        <h1>After all these beautiful moments...</h1>
+        
+        <div class="love-message">
+            Will you be my Valentine, <span class="breathing-heart">💞</span> forever?
+        </div>
+
+        <div id="emoji-reaction">😊</div>
+
+        <div class="button-container">
+            <button class="big-btn pulse" id="yes-button" onclick="sayYes()" 
+                    onmouseenter="createSparkles(event); makeEmojiHappy()"
+                    onmouseleave="makeEmojiNeutral()"
+                    style="font-size:2rem; padding:30px 90px; position: relative; z-index: 2;">
+                YES! 100% YES! ❤️💖✨
+            </button>
+
+            <button id="no-button" class="big-btn"
+                    onmousemove="dodgeNoButton(event)"
+                    onmouseenter="dodgeNoButton(event); makeEmojiSad()"
+                    onmouseleave="makeEmojiNeutral()"
+                    onclick="dodgeNoButton(event); return false;">
+                No...
+            </button>
+        </div>
+
+        <p style="font-size:1.2rem; color:#e91e63; font-style:italic; margin-top:40px; animation: pulse 2s infinite;">
+            Try to click a button... if you can! 😏
+        </p>
+        
+        <p style="font-size:1rem; color:#999; margin-top:20px;">
+            (Hint: The "No" button is very shy 😉)
+        </p>
+    </div>
+
+    <!-- Celebration -->
+    <div id="celebration-screen" class="hidden">
+        <div style="margin:80px 0;">
+            <div style="font-size:140px; margin-bottom:30px; animation: pulse 1.5s infinite;">💖✨</div>
+            <h1 style="font-size:3.8rem; color:#c2185b;">SHE SAID YES!!! 🎉</h1>
+            <div class="love-message" style="font-size:3.2rem; margin:50px 0;">
+                I love you more than words can ever say ❤️
+            </div>
+            <p style="font-size:1.5rem; color:#555;">Happy Valentine's Day, my everything.</p>
+            <p style="font-size:1.2rem; color:#777; margin-top:30px; font-style:italic;">
+                Forever and always, you and me 💑
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ──────────────────────────────────────────────
+    // CONFIG
+    // ──────────────────────────────────────────────
+    const questions = [
+        {
+            question: "What's your favorite thing about us?",
+            options: [
+                "The way we laugh until it hurts 😂❤️",
+                "Our long late-night talks about everything 🌙💬",
+                "All the random, silly adventures we go on 🚀✨"
+            ]
+        },
+        {
+            question: "How do you feel when we're together?",
+            options: [
+                "My heart beats faster and I smile like crazy 💓😊",
+                "Completely safe, warm, and loved 🤗💕",
+                "Like the luckiest person in the world 🍀💖"
+            ]
+        },
+        {
+            question: "What do you love most about me?",
+            options: [
+                "The way I look at you like you're the only one 👁️💘",
+                "My hugs (they're the best, admit it) 🫂❤️",
+                "That I'm always there no matter what 🦸‍♂️💪"
+            ]
+        },
+        {
+            question: "What's our best memory together?",
+            options: [
+                "Every single moment we spend together 🌟💑",
+                "Those times we just exist in comfortable silence 🤫💞",
+                "When we made each other laugh till we cried 😭😂"
+            ]
+        },
+        {
+            question: "How do I make you feel special?",
+            options: [
+                "By remembering the little things about me 🧠✨",
+                "The way you support my dreams 🌈🎯",
+                "Your random texts that make me smile all day 📱💖"
+            ]
+        },
+        {
+            question: "What's your favorite part of my personality?",
+            options: [
+                "How you can make me laugh in any situation 😄🎭",
+                "Your kindness and caring nature 🤲💗",
+                "The way you understand me without words 🧘‍♀️💭"
+            ]
+        },
+        {
+            question: "If you could describe us in one word?",
+            options: [
+                "Perfect 💯💖",
+                "Magical ✨🎩",
+                "Forever 🔄❤️"
+            ]
+        },
+        {
+            question: "Ready for the big question?",
+            options: [
+                "YES! I've been waiting! 🎉💕",
+                "A little nervous… but super excited 🦋💓",
+                "Always ready when it's you 🎯💖"
+            ]
+        }
+    ];
+
+    let currentIndex = 0;
+    let particleInterval;
+
+    // ──────────────────────────────────────────────
+    // CUSTOM CURSOR
+    // ──────────────────────────────────────────────
+    const cursor = document.getElementById('custom-cursor');
+    const cursorEmojis = ['💕', '💖', '💗', '💘', '💝'];
+    let cursorEmojiIndex = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    document.addEventListener('click', (e) => {
+        cursorEmojiIndex = (cursorEmojiIndex + 1) % cursorEmojis.length;
+        cursor.textContent = cursorEmojis[cursorEmojiIndex];
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        setTimeout(() => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        }, 200);
+        
+        // Create particle at click
+        createParticle(e.clientX, e.clientY);
+    });
+
+    function createParticle(x, y) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.textContent = ['✨', '💖', '⭐', '💫'][Math.floor(Math.random() * 4)];
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 1000);
+    }
+
+    // ──────────────────────────────────────────────
+    // BACKGROUND HEARTS
+    // ──────────────────────────────────────────────
+    function createBackgroundHearts() {
+        const container = document.querySelector('.hearts-container');
+        const emojis = ['❤️','💕','💖','💗','💘','💞'];
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+            heart.style.left = Math.random()*100 + 'vw';
+            heart.style.animationDuration = (6 + Math.random()*12) + 's';
+            heart.style.animationDelay = -Math.random()*15 + 's';
+            heart.style.opacity = 0.15 + Math.random()*0.3;
+            heart.style.fontSize = (24 + Math.random()*40) + 'px';
+            container.appendChild(heart);
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // PROGRESS
+    // ──────────────────────────────────────────────
+    function updateProgress() {
+        const prog = document.getElementById('progress');
+        const txt  = document.getElementById('progress-text');
+        const perc = Math.min(100, Math.round((currentIndex / questions.length) * 100));
+        prog.style.width = perc + '%';
+        txt.textContent = `${currentIndex}/${questions.length}`;
+        
+        // Milestone celebrations
+        if (currentIndex === Math.floor(questions.length / 2)) {
+            showMilestone('🎉 Halfway there! 🎉');
+        }
+    }
+
+    function showMilestone(text) {
+        const milestone = document.createElement('div');
+        milestone.className = 'milestone';
+        milestone.textContent = text;
+        document.body.appendChild(milestone);
+        setTimeout(() => milestone.remove(), 2000);
+        
+        // Extra confetti burst
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const x = 30 + Math.random() * 40;
+                const y = Math.random() * 100;
+                launchSingleConfetti(x, y);
+            }, i * 30);
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // QUESTIONS
+    // ──────────────────────────────────────────────
+    function loadQuestion() {
+        document.getElementById('question-text').textContent = questions[currentIndex].question;
+        const cont = document.getElementById('options-container');
+        cont.innerHTML = '';
+        questions[currentIndex].options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.style.animationDelay = (index * 0.1) + 's';
+            btn.onclick = nextQuestion;
+            cont.appendChild(btn);
+        });
+    }
+
+    function nextQuestion() {
+        // Visual feedback
+        event.target.style.background = 'linear-gradient(45deg, #ff4081, #f50057)';
+        event.target.style.color = 'white';
+        event.target.style.transform = 'scale(1.1)';
+        
+        setTimeout(() => {
+            currentIndex++;
+            updateProgress();
+            if (currentIndex >= questions.length) {
+                document.getElementById('question-screen').classList.add('hidden');
+                document.getElementById('final-screen').classList.remove('hidden');
+                document.getElementById('progress').style.width = '100%';
+                document.getElementById('progress-text').textContent = '100%';
+                startFinalScreenEffects();
+            } else {
+                loadQuestion();
+            }
+        }, 300);
+    }
+
+    function startQuiz() {
+        document.getElementById('intro-screen').classList.add('hidden');
+        document.getElementById('question-screen').classList.remove('hidden');
+        currentIndex = 0;
+        updateProgress();
+        loadQuestion();
+        
+        // Start continuous particle trail
+        startParticleTrail();
+    }
+
+    function startParticleTrail() {
+        let lastX = 0, lastY = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.85 && (Math.abs(e.clientX - lastX) > 20 || Math.abs(e.clientY - lastY) > 20)) {
+                createParticle(e.clientX, e.clientY);
+                lastX = e.clientX;
+                lastY = e.clientY;
+            }
+        });
+    }
+
+    // ──────────────────────────────────────────────
+    // FINAL SCREEN EFFECTS
+    // ──────────────────────────────────────────────
+    function startFinalScreenEffects() {
+        // Animate floating hearts
+        const floatingHearts = document.querySelectorAll('.final-heart-float');
+        floatingHearts.forEach((heart, i) => {
+            setInterval(() => {
+                heart.style.animationDelay = (Math.random() * 2) + 's';
+            }, 4000 + i * 500);
+        });
+        
+        // Reset emoji to neutral
+        makeEmojiNeutral();
+    }
+
+    function dodgeNoButton(e) {
+        const btn = document.getElementById('no-button');
+        if (!btn) return;
+
+        // Make emoji sad when cursor approaches NO button
+        makeEmojiSad();
+
+        // Make button absolute positioned when it starts dodging
+        if (!btn.classList.contains('dodging')) {
+            const rect = btn.getBoundingClientRect();
+            const parent = btn.parentElement.getBoundingClientRect();
+            btn.classList.add('dodging');
+            btn.style.left = (rect.left - parent.left) + 'px';
+            btn.style.top = (rect.top - parent.top) + 'px';
+        }
+
+        const parent = btn.parentElement;
+        const rect = parent.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+
+        // Get mouse position relative to parent
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+
+        // Get button center position
+        const btnCenterX = btnRect.left - rect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top - rect.top + btnRect.height / 2;
+
+        // Calculate distance from mouse to button
+        const distX = mouseX - btnCenterX;
+        const distY = mouseY - btnCenterY;
+        const distance = Math.sqrt(distX * distX + distY * distY);
+
+        // If mouse is too close (within 150px), move the button
+        if (distance < 150) {
+            const w = btn.offsetWidth;
+            const h = btn.offsetHeight;
+
+            const maxX = rect.width - w - 40;
+            const maxY = rect.height - h - 40;
+
+            // Calculate new position away from mouse
+            let nx, ny;
+            
+            // Move in opposite direction from mouse
+            const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
+            const moveDistance = 200 + Math.random() * 100;
+            
+            nx = btnCenterX + Math.cos(angle) * moveDistance - w / 2;
+            ny = btnCenterY + Math.sin(angle) * moveDistance - h / 2;
+
+            // Add some randomness
+            nx += (Math.random() - 0.5) * 100;
+            ny += (Math.random() - 0.5) * 100;
+
+            // Keep within bounds
+            nx = Math.max(20, Math.min(maxX, nx));
+            ny = Math.max(20, Math.min(maxY, ny));
+
+            btn.style.left = nx + 'px';
+            btn.style.top = ny + 'px';
+            btn.style.transform = `rotate(${Math.random() * 40 - 20}deg) scale(${0.95 + Math.random() * 0.2})`;
+
+            // Create escape particles
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createParticle(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2);
+                }, i * 50);
+            }
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // YES → CELEBRATION
+    // ──────────────────────────────────────────────
+    function sayYes() {
+        const yesBtn = document.getElementById('yes-button');
+        yesBtn.style.transform = 'scale(1.3)';
+        yesBtn.textContent = '💖💖💖';
+        
+        setTimeout(() => {
+            document.getElementById('final-screen').classList.add('hidden');
+            document.getElementById('celebration-screen').classList.remove('hidden');
+            launchConfetti();
+            createMassiveHeartBurst();
+        }, 500);
+    }
+
+    function createMassiveHeartBurst() {
+        const c = document.querySelector('.hearts-container');
+        for (let i = 0; i < 80; i++) {
+            setTimeout(() => {
+                const h = document.createElement('div');
+                h.className = 'bg-heart';
+                h.textContent = ['💞', '💖', '💕', '❤️', '💗'][Math.floor(Math.random() * 5)];
+                h.style.left = (20 + Math.random()*60) + 'vw';
+                h.style.bottom = '-60px';
+                h.style.fontSize = (40 + Math.random()*60) + 'px';
+                h.style.opacity = '0.9';
+                h.style.animationDuration = (1 + Math.random()*1.5) + 's';
+                c.appendChild(h);
+                setTimeout(() => h.remove(), 3000);
+            }, i * 40);
+        }
+    }
+
+    function launchConfetti() {
+        const emojis = ['❤️','💖','💕','💗','💘','🎉','✨','💞','🌸','⭐','💫','🎊'];
+        for (let i = 0; i < 150; i++) {
+            setTimeout(() => {
+                launchSingleConfetti(Math.random() * 100, -10);
+            }, i * 25);
+        }
+    }
+
+    function launchSingleConfetti(x, y) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        const emojis = ['❤️','💖','💕','💗','💘','🎉','✨','💞','🌸','⭐','💫','🎊'];
+        c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        c.style.left = x + 'vw';
+        c.style.top = (y || -10) + 'vh';
+        c.style.fontSize = (20 + Math.random()*40) + 'px';
+        const dur = 2 + Math.random()*3;
+        c.style.animationDuration = dur + 's';
+        c.style.setProperty('--drift', (Math.random()-0.5)*500 + 'px');
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), dur*1000 + 1000);
+    }
+
+    // ──────────────────────────────────────────────
+    // EMOJI REACTIONS
+    // ──────────────────────────────────────────────
+    function makeEmojiHappy() {
+        const emoji = document.getElementById('emoji-reaction');
+        if (emoji) {
+            emoji.textContent = '😍';
+            emoji.className = 'happy';
+            setTimeout(() => emoji.className = '', 500);
+        }
+    }
+
+    function makeEmojiSad() {
+        const emoji = document.getElementById('emoji-reaction');
+        if (emoji) {
+            emoji.textContent = '😢';
+            emoji.className = 'sad';
+            setTimeout(() => emoji.className = '', 500);
+        }
+    }
+
+    function makeEmojiNeutral() {
+        const emoji = document.getElementById('emoji-reaction');
+        if (emoji) {
+            emoji.textContent = '😊';
+            emoji.className = '';
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // INIT
+    // ──────────────────────────────────────────────
+    window.onload = () => {
+        createBackgroundHearts();
+
+        // Extra floating hearts from sides
+        setInterval(() => {
+            const c = document.querySelector('.hearts-container');
+            const h = document.createElement('div');
+            h.className = 'bg-heart';
+            h.textContent = ['💕', '💖', '💗'][Math.floor(Math.random() * 3)];
+            h.style.left = Math.random() > 0.5 ? '4vw' : '92vw';
+            h.style.animationDuration = '10s';
+            h.style.opacity = '0.22';
+            h.style.fontSize = '36px';
+            c.appendChild(h);
+            setTimeout(() => h.remove(), 11000);
+        }, 2800);
+
+        // Random sparkles around the page
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            if (Math.random() > 0.7) {
+                createParticle(x, y);
+            }
+        }, 3000);
+    };
+</script>
+</body>
+</html>
